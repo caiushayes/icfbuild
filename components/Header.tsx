@@ -1,0 +1,74 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import { navLinks } from "@/lib/content";
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-black/5 bg-white/95 backdrop-blur">
+      <div className="mx-auto flex h-[var(--header-h)] max-w-[1150px] items-center justify-between px-5">
+        <a href="#hero" aria-label="VB Concrete & ICF Structures home" onClick={() => setOpen(false)}>
+          <Image
+            src="/images/logo.png"
+            alt="VB Concrete & ICF Structures"
+            width={80}
+            height={80}
+            className="size-12 md:size-20"
+            priority
+          />
+        </a>
+
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+          {navLinks.map((l) => (
+            <a key={l.href} href={l.href} className="text-[14px] text-muted transition-colors hover:text-foreground">
+              {l.label}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            className="rounded-full bg-accent px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-accent-hover"
+          >
+            Contact Us
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          className="flex size-10 items-center justify-center md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span className="relative block h-3.5 w-6">
+            <span
+              className={`absolute left-0 h-0.5 w-6 bg-foreground transition-all ${open ? "top-1.5 rotate-45" : "top-0"}`}
+            />
+            <span
+              className={`absolute left-0 h-0.5 w-6 bg-foreground transition-all ${open ? "top-1.5 -rotate-45" : "top-3"}`}
+            />
+          </span>
+        </button>
+      </div>
+
+      {open && (
+        <nav className="flex flex-col gap-4 border-t border-black/5 bg-white px-5 py-5 md:hidden" aria-label="Mobile">
+          {navLinks.map((l) => (
+            <a key={l.href} href={l.href} className="text-base text-foreground" onClick={() => setOpen(false)}>
+              {l.label}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            onClick={() => setOpen(false)}
+            className="w-fit rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white"
+          >
+            Contact Us
+          </a>
+        </nav>
+      )}
+    </header>
+  );
+}
