@@ -41,20 +41,16 @@ section[id] {
   scroll-margin-top: var(--header-h);
 }
 
-/* Blur-in reveal used on scroll */
+/* Fade-in on scroll; visible by default (no-JS safe) */
 .reveal {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+.reveal.is-armed:not(.is-visible) {
   opacity: 0;
-  filter: blur(10px);
-  transform: translateY(12px);
-  transition:
-    opacity 0.8s ease,
-    filter 0.8s ease,
-    transform 0.8s ease;
 }
 .reveal.is-visible {
   opacity: 1;
-  filter: blur(0);
-  transform: none;
 }
 
 /* Partner logo marquee */
@@ -77,10 +73,9 @@ section[id] {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  .reveal,
+  .reveal.is-armed:not(.is-visible) {
     opacity: 1;
-    filter: none;
-    transform: none;
     transition: none;
   }
   .marquee-track {
