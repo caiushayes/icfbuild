@@ -1,16 +1,9 @@
+import HeroVideo from "./HeroVideo";
+
 export default function Hero() {
   return (
     <section id="hero" className="relative isolate flex min-h-[calc(100svh-var(--header-h))] items-end overflow-hidden bg-neutral-800">
-      <video
-        className="absolute inset-0 -z-10 size-full object-cover"
-        src="/hero.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-      />
+      <HeroVideo />
 
       <div className="mx-auto w-full max-w-[1150px] px-5 pb-8 md:pb-14">
         <div className="max-w-[520px] rounded-xl bg-black/45 p-5 text-white backdrop-blur-md sm:p-6 md:p-8">
