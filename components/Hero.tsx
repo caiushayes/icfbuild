@@ -13,8 +13,8 @@ export default function Hero() {
       />
 
       <div className="mx-auto w-full max-w-[1150px] px-5 pb-8 md:pb-14">
-        <div className="max-w-[520px] rounded-xl bg-black/45 p-6 text-white backdrop-blur-md md:p-8">
-          <h1 className="text-[44px] leading-[1.1] tracking-[-0.04em] md:text-[64px]">
+        <div className="max-w-[520px] rounded-xl bg-black/45 p-5 text-white backdrop-blur-md sm:p-6 md:p-8">
+          <h1 className="text-[36px] leading-[1.1] tracking-[-0.04em] sm:text-[44px] md:text-[64px]">
             <span className="block">Your vision.</span>
             <span className="block">our expertise.</span>
           </h1>
