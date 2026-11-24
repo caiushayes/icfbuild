@@ -1,12 +1,12 @@
 import Image from "next/image";
 
-// [width, height] of each logo as displayed
-const logos: [number, number][] = [
-  [163, 116],
-  [182, 182],
-  [257, 66],
-  [149, 120],
-];
+// Desktop display sizes; mobile ~65% via static Tailwind classes (JIT-safe).
+const logos = [
+  { w: 163, h: 116, className: "h-[75px] w-[106px] md:h-[116px] md:w-[163px]" },
+  { w: 182, h: 182, className: "h-[118px] w-[118px] md:h-[182px] md:w-[182px]" },
+  { w: 257, h: 66, className: "h-[43px] w-[167px] md:h-[66px] md:w-[257px]" },
+  { w: 149, h: 120, className: "h-[78px] w-[97px] md:h-[120px] md:w-[149px]" },
+] as const;
 
 export default function Partners() {
   // Render the set twice so the marquee loops seamlessly.
@@ -19,15 +19,18 @@ export default function Partners() {
       </h2>
       <div className="marquee mx-auto max-w-[1150px] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
         <ul className="marquee-track flex w-max items-center">
-          {track.map(([w, h], i) => (
-            <li key={i} className="flex shrink-0 items-center justify-center px-8" aria-hidden={i >= logos.length}>
+          {track.map((logo, i) => (
+            <li
+              key={i}
+              className="flex shrink-0 items-center justify-center px-5 md:px-8"
+              aria-hidden={i >= logos.length}
+            >
               <Image
                 src={`/partners/${(i % logos.length) + 1}.png`}
                 alt=""
-                width={w}
-                height={h}
-                style={{ width: w, height: h }}
-                className="object-contain"
+                width={logo.w}
+                height={logo.h}
+                className={`object-contain ${logo.className}`}
               />
             </li>
           ))}

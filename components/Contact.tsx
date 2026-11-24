@@ -17,7 +17,7 @@ export default function Contact() {
           </p>
 
           <dl className="mt-2 flex max-w-[420px] flex-col gap-4">
-            <div className="flex items-baseline justify-between gap-4">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <dt className="text-[20px] font-medium">Email</dt>
               <dd>
                 <a href={`mailto:${site.email}`} className="text-[16px] text-muted hover:text-foreground">
@@ -25,7 +25,7 @@ export default function Contact() {
                 </a>
               </dd>
             </div>
-            <div className="flex items-baseline justify-between gap-4">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <dt className="text-[20px] font-medium">Telephone</dt>
               <dd>
                 <a href={site.phoneHref} className="text-[16px] text-muted hover:text-foreground">

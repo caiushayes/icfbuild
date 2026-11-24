@@ -1,11 +1,28 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { navLinks } from "@/lib/content";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-black/5 bg-white/95 backdrop-blur">
@@ -37,7 +54,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="flex size-10 items-center justify-center md:hidden"
+          className="flex size-11 items-center justify-center md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -54,16 +71,21 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="flex flex-col gap-4 border-t border-black/5 bg-white px-5 py-5 md:hidden" aria-label="Mobile">
+        <nav className="flex flex-col border-t border-black/5 bg-white px-5 py-3 md:hidden" aria-label="Mobile">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className="text-base text-foreground" onClick={() => setOpen(false)}>
+            <a
+              key={l.href}
+              href={l.href}
+              className="flex min-h-11 items-center text-base text-foreground"
+              onClick={() => setOpen(false)}
+            >
               {l.label}
             </a>
           ))}
           <a
             href="#contact"
             onClick={() => setOpen(false)}
-            className="w-fit rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white"
+            className="mt-1 flex min-h-11 w-fit items-center rounded-full bg-accent px-5 text-sm font-medium text-white"
           >
             Contact Us
           </a>
