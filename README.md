@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ICF Build (icfbuild.ca)
 
-## Getting Started
+Next.js one-pager for **VB Concrete** — insulated concrete form (ICF) builds at [icfbuild.ca](https://icfbuild.ca).
 
-First, run the development server:
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Env var names live in [`.env.example`](.env.example).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Contact form / Web3Forms
 
-## Learn More
+The contact form posts to [Web3Forms](https://web3forms.com) and emails submissions to `contact@icfbuild.ca`. It needs a free access key in `NEXT_PUBLIC_WEB3FORMS_KEY`. Without that key, submit shows that the form isn’t configured yet.
 
-To learn more about Next.js, take a look at the following resources:
+### Setup (local)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create a free access key at [web3forms.com](https://web3forms.com) using **`contact@icfbuild.ca`**.
+2. Copy `.env.example` → `.env.local`.
+3. Set `NEXT_PUBLIC_WEB3FORMS_KEY` to your key (leave the value empty in `.env.example`).
+4. Restart the dev server (`npm run dev`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Production
 
-## Deploy on Vercel
+Add the same `NEXT_PUBLIC_WEB3FORMS_KEY` in your host’s environment settings (e.g. Vercel), then redeploy.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Never commit `.env.local` or the real key.**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Note for handoff agents
+
+Enable the form by obtaining a Web3Forms key for `contact@icfbuild.ca` and setting `NEXT_PUBLIC_WEB3FORMS_KEY` in the environment. Do not invent or hardcode a key in source.
