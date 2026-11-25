@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { site } from "@/lib/content";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -87,6 +88,15 @@ export default function ContactForm() {
       >
         {status === "sending" ? "Sending..." : "Submit"}
       </button>
+
+      <p className="text-[12px] leading-relaxed text-muted">
+        We use your name, email, phone, and message only to respond to your quote request.
+        Submissions are sent securely via Web3Forms to{" "}
+        <a href={`mailto:${site.email}`} className="underline underline-offset-2 hover:text-[#101014]">
+          {site.email}
+        </a>
+        .
+      </p>
 
       <p role="status" aria-live="polite" className="min-h-5 text-center text-[14px]">
         {status === "success" && <span className="text-green-700">Thanks! We&apos;ll be in touch shortly.</span>}
