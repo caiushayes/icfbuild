@@ -1,10 +1,12 @@
 export const site = {
   name: "VB Concrete & ICF Structures",
+  url: "https://www.icfbuild.ca",
   email: "contact@icfbuild.ca",
   phone: "+1 705-302-9580",
   phoneHref: "tel:+17053029580",
   instagram: "https://www.instagram.com/vb_icf_concrete/",
   hours: { days: "Monday - Friday", time: "7am - 7pm" },
+  areaServed: ["Barrie", "Innisfil", "Simcoe County"] as const,
 };
 
 export const navLinks = [
@@ -17,20 +19,43 @@ export const services = [
   {
     title: "ICF Structures",
     text: "ICF Foundations, Full ICF Homes, Frost Walls and Additions.",
+    iconAlt: "Icon representing ICF foundation and wall construction",
   },
   {
     title: "Concrete Construction",
     text: "Slabs, Sidewalks, Pool Decks, Walls, Patios and Stamped Concrete.",
+    iconAlt: "Icon representing concrete slabs, sidewalks, and stamped finishes",
   },
   {
     title: "Footings",
     text: "Concrete formed footings, strip footings, reenforced footings and step footings.",
+    iconAlt: "Icon representing concrete footing construction",
   },
-  { title: "Piers", text: "Concrete Piers, reinforced piers" },
-  { title: "Frost Walls", text: "Insulated frost walls." },
-  { title: "Form Work", text: "Concrete forming, pouring and finishing." },
-  { title: "Water Proofing", text: "Waterproofing systems and membranes." },
-  { title: "Drainage Systems", text: "Weeping tile, beds and french drains." },
+  {
+    title: "Piers",
+    text: "Concrete Piers, reinforced piers",
+    iconAlt: "Icon representing reinforced concrete pier construction",
+  },
+  {
+    title: "Frost Walls",
+    text: "Insulated frost walls.",
+    iconAlt: "Icon representing insulated frost wall construction",
+  },
+  {
+    title: "Form Work",
+    text: "Concrete forming, pouring and finishing.",
+    iconAlt: "Icon representing concrete formwork, pouring, and finishing",
+  },
+  {
+    title: "Water Proofing",
+    text: "Waterproofing systems and membranes.",
+    iconAlt: "Icon representing foundation waterproofing systems",
+  },
+  {
+    title: "Drainage Systems",
+    text: "Weeping tile, beds and french drains.",
+    iconAlt: "Icon representing weeping tile and drainage systems",
+  },
 ];
 
 export const testimonials = [
