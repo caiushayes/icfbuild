@@ -15,7 +15,13 @@ export default function Services() {
         {services.map((s, i) => (
           <li key={s.title}>
             <Reveal delay={(i % 4) * 80} className="flex flex-col gap-3">
-              <Image src={`/icons/${i + 1}.png`} alt="" width={44} height={44} className="size-11" />
+              <Image
+                src={`/icons/${i + 1}.png`}
+                alt={s.iconAlt}
+                width={44}
+                height={44}
+                className="size-11"
+              />
               <h3 className="text-[20px] font-medium leading-7">{s.title}</h3>
               <p className="text-[14px] leading-[1.4] tracking-[-0.02em] text-muted">{s.text}</p>
             </Reveal>

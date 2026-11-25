@@ -1,6 +1,9 @@
 import Image from "next/image";
+import { site } from "@/lib/content";
 import Reveal from "./Reveal";
 import SectionLabel from "./SectionLabel";
+
+const areaList = `${site.areaServed.slice(0, -1).join(", ")}, and ${site.areaServed.at(-1)}`;
 
 export default function About() {
   return (
@@ -30,6 +33,7 @@ export default function About() {
               of experts is made up of highly skilled professionals who are dedicated to providing exceptional
               craftsmanship and outstanding customer service.
             </p>
+            <p>We proudly serve {areaList}.</p>
             <p>
               Our target audience includes residential and commercial clients who are looking for durable and
               energy-efficient construction solutions.
