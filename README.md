@@ -24,12 +24,15 @@ The contact form posts to [Web3Forms](https://web3forms.com) and emails submissi
 3. Set `NEXT_PUBLIC_WEB3FORMS_KEY` to your key (leave the value empty in `.env.example`).
 4. Restart the dev server (`npm run dev`).
 
-### Production
-
-Add the same `NEXT_PUBLIC_WEB3FORMS_KEY` in your host’s environment settings (e.g. Vercel), then redeploy.
-
 **Never commit `.env.local` or the real key.**
 
-### Note for handoff agents
+## Publish / deploy (publishers & grokbots)
 
-Enable the form by obtaining a Web3Forms key for `contact@icfbuild.ca` and setting `NEXT_PUBLIC_WEB3FORMS_KEY` in the environment. Do not invent or hardcode a key in source.
+Do **not** deploy from this privately shared original as if you own it. Fork first, then deploy from **your** fork.
+
+1. **Fork** this repo into your own GitHub account or org.
+2. **Deploy** that fork to your host (e.g. [Vercel](https://vercel.com)) from `main`.
+3. **Env:** create a Web3Forms key for `contact@icfbuild.ca`, set `NEXT_PUBLIC_WEB3FORMS_KEY` on the host, redeploy. Do not invent or hardcode a key in source.
+4. **DNS:** cut over `www` from Framer (`sites.framer.app`) to the new host. Keep apex → `https://www.icfbuild.ca` (site canonical).
+5. **Mailbox:** confirm `contact@icfbuild.ca` receives Web3Forms submissions and mailto.
+6. **Smoke:** form submit, contact mailto, `/robots.txt`, `/sitemap.xml`, and that www no longer serves Framer.
