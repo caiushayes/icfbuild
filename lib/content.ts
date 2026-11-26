@@ -12,7 +12,7 @@ export const site = {
 export const navLinks = [
   { label: "About", href: "#aboutus" },
   { label: "Services", href: "#service" },
-  { label: "Testimonial", href: "#testimonial" },
+  { label: "Testimonials", href: "#testimonial" },
 ];
 
 export const services = [
@@ -28,12 +28,12 @@ export const services = [
   },
   {
     title: "Footings",
-    text: "Concrete formed footings, strip footings, reenforced footings and step footings.",
+    text: "Concrete formed footings, strip footings, reinforced footings and step footings.",
     iconAlt: "Icon representing concrete footing construction",
   },
   {
     title: "Piers",
-    text: "Concrete Piers, reinforced piers",
+    text: "Concrete Piers, reinforced piers.",
     iconAlt: "Icon representing reinforced concrete pier construction",
   },
   {
@@ -53,7 +53,7 @@ export const services = [
   },
   {
     title: "Drainage Systems",
-    text: "Weeping tile, beds and french drains.",
+    text: "Weeping tile, beds and French drains.",
     iconAlt: "Icon representing weeping tile and drainage systems",
   },
 ];

@@ -13,7 +13,7 @@ export default function Contact() {
           <h2 className="text-[40px] leading-[1.2] tracking-[-0.03em] md:text-[44px]">Contact Us</h2>
           <p className="max-w-[420px] text-[18px] leading-[1.4] tracking-[-0.02em] text-muted">
             For any inquiries or to explore your vision further, we invite you to contact us in order to get a quote
-            and consult with us further
+            and consult with us further.
           </p>
 
           <dl className="mt-2 flex max-w-[420px] flex-col gap-4">

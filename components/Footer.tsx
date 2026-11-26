@@ -3,7 +3,7 @@ import { navLinks, site } from "@/lib/content";
 import { InstagramIcon } from "./Icons";
 
 export default function Footer() {
-  const links = [...navLinks.map((l) => (l.label === "Testimonial" ? { ...l, label: "Testimonials" } : l)), { label: "Contact", href: "#contact" }];
+  const links = [...navLinks, { label: "Contact", href: "#contact" }];
 
   return (
     <footer className="bg-surface">
