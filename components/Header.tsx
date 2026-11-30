@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { navLinks } from "@/lib/content";
+import { PhoneIcon } from "@/components/Icons";
+import { navLinks, site } from "@/lib/content";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -52,22 +53,31 @@ export default function Header() {
           </a>
         </nav>
 
-        <button
-          type="button"
-          className="flex size-11 items-center justify-center md:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className="relative block h-3.5 w-6">
-            <span
-              className={`absolute left-0 h-0.5 w-6 bg-foreground transition-all ${open ? "top-1.5 rotate-45" : "top-0"}`}
-            />
-            <span
-              className={`absolute left-0 h-0.5 w-6 bg-foreground transition-all ${open ? "top-1.5 -rotate-45" : "top-3"}`}
-            />
-          </span>
-        </button>
+        <div className="flex items-center gap-1 md:hidden">
+          <a
+            href={site.phoneHref}
+            aria-label={`Call ${site.phone}`}
+            className="flex size-11 items-center justify-center text-accent"
+          >
+            <PhoneIcon className="size-5" />
+          </a>
+          <button
+            type="button"
+            className="flex size-11 items-center justify-center"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="relative block h-3.5 w-6">
+              <span
+                className={`absolute left-0 h-0.5 w-6 bg-foreground transition-all ${open ? "top-1.5 rotate-45" : "top-0"}`}
+              />
+              <span
+                className={`absolute left-0 h-0.5 w-6 bg-foreground transition-all ${open ? "top-1.5 -rotate-45" : "top-3"}`}
+              />
+            </span>
+          </button>
+        </div>
       </div>
 
       {open && (
