@@ -19,16 +19,36 @@ export const metadata: Metadata = {
   description,
   icons: {
     icon: [
-      { url: "/images/logo.png", media: "(prefers-color-scheme: light)" },
-      { url: "/images/favicon-dark.png", media: "(prefers-color-scheme: dark)" },
+      {
+        url: "/images/favicon-32.png",
+        type: "image/png",
+        sizes: "32x32",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/images/favicon-dark-32.png",
+        type: "image/png",
+        sizes: "32x32",
+        media: "(prefers-color-scheme: dark)",
+      },
     ],
-    apple: "/images/apple-touch-icon.png",
+    apple: [{ url: "/images/apple-touch-icon-180.png", sizes: "180x180" }],
   },
   openGraph: {
     type: "website",
+    locale: "en_CA",
+    url: site.url,
+    siteName: title,
     title,
     description,
-    images: ["/images/og.png"],
+    images: [
+      {
+        url: "/images/og.png",
+        width: 1159,
+        height: 652,
+        alt: "ICF home under construction by VB Concrete & ICF Structures",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
